@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --animate-cart-shake: cart-shake 0.6s ease-in-out infinite;
+
+  @keyframes cart-shake {
+    0%, 100% { transform: rotate(12deg) translateX(0); }
+    15% { transform: rotate(-6deg) translateX(-4px); }
+    30% { transform: rotate(24deg) translateX(4px); }
+    45% { transform: rotate(-4deg) translateX(-3px); }
+    60% { transform: rotate(20deg) translateX(3px); }
+    75% { transform: rotate(6deg) translateX(-2px); }
+    90% { transform: rotate(14deg) translateX(1px); }
+  }
+}
+@theme {
+  --animate-icon-wiggle: icon-wiggle 4s ease-in-out infinite;
+  --animate-icon-shake: icon-shake 0.5s ease-in-out infinite;
+
+  @keyframes icon-wiggle {
+    0%, 60%, 100% { transform: rotate(var(--r, 0deg)) translateX(0); }
+    66% { transform: rotate(calc(var(--r, 0deg) - 10deg)) translateX(-3px); }
+    72% { transform: rotate(calc(var(--r, 0deg) + 12deg)) translateX(3px); }
+    78% { transform: rotate(calc(var(--r, 0deg) - 8deg)) translateX(-2px); }
+    84% { transform: rotate(calc(var(--r, 0deg) + 8deg)) translateX(2px); }
+    90% { transform: rotate(calc(var(--r, 0deg) - 4deg)) translateX(-1px); }
+  }
+
+  @keyframes icon-shake {
+    0%, 100% { transform: rotate(var(--r, 0deg)) translateX(0); }
+    20% { transform: rotate(calc(var(--r, 0deg) - 12deg)) translateX(-3px); }
+    40% { transform: rotate(calc(var(--r, 0deg) + 14deg)) translateX(3px); }
+    60% { transform: rotate(calc(var(--r, 0deg) - 10deg)) translateX(-2px); }
+    80% { transform: rotate(calc(var(--r, 0deg) + 8deg)) translateX(2px); }
+  }
+}

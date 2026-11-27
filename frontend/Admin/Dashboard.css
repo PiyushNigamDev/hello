@@ -1,0 +1,40 @@
+.vnex-dashboard.theme-dark {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.vnex-dashboard.theme-dark header {
+  background-color: rgba(15, 23, 42, 0.94) !important;
+  border-color: #334155 !important;
+}
+
+.vnex-dashboard.theme-dark .bg-white {
+  background-color: #1e293b !important;
+}
+
+.vnex-dashboard.theme-dark .bg-slate-50,
+.vnex-dashboard.theme-dark .bg-slate-100 {
+  background-color: #0f172a !important;
+}
+
+.vnex-dashboard.theme-dark .text-blue-950,
+.vnex-dashboard.theme-dark .text-slate-800 {
+  color: #e2e8f0 !important;
+}
+
+.vnex-dashboard.theme-dark .text-slate-700,
+.vnex-dashboard.theme-dark .text-slate-600 {
+  color: #cbd5e1 !important;
+}
+
+.vnex-dashboard.theme-dark .text-slate-500,
+.vnex-dashboard.theme-dark .text-slate-400 {
+  color: #94a3b8 !important;
+}
+
+.vnex-dashboard.theme-dark .border-slate-100,
+.vnex-dashboard.theme-dark .border-slate-200,
+.vnex-dashboard.theme-dark .ring-slate-100 {
+  border-color: #334155 !important;
+  --tw-ring-color: #334155 !important;
+}
