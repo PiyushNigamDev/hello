@@ -196,26 +196,187 @@ const newReg=await User.create({
 });
 // Send welcome email after successful registration
 try {
-    await sendEmail(
-        newReg.email,
-        "Welcome to VNEX India!",
-        `
-            <div style="font-family: Arial, sans-serif;">
-                <h2>Welcome to VNEX India, ${newReg.name}!</h2>
+ 
+const logoUrl = "http://localhost:5173/images/VNEX_INDIA_LOGO1.png";
+const escapeHtml = (value = "") =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
 
-                <p>Congratulations! Your registration was successful.</p>
+const userName = escapeHtml(newReg.name);
+const associateID = escapeHtml(newReg.referralID);
 
-                <p>
-                    <strong>Your Associate ID:</strong>
-                    ${newReg.referralID}
-                </p>
+await sendEmail(
+    newReg.email,
+    "Welcome to VNEX India | Registration Successful",
+    `
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Welcome to VNEX India</title>
+    </head>
 
-                <p>You can now log in to your VNEX India account.</p>
+    <body style="margin:0; padding:0; background-color:#f3f5f9; font-family:Arial, Helvetica, sans-serif;">
 
-                <p>Thank you for joining VNEX India.</p>
-            </div>
-        `
-    );
+        <!-- Main Wrapper -->
+        <table width="100%" cellpadding="0" cellspacing="0"
+            border="0" style="background-color:#f3f5f9; padding:35px 12px;">
+
+            <tr>
+                <td align="center">
+
+                    <!-- Email Card -->
+                    <table width="100%" cellpadding="0" cellspacing="0"
+                        border="0"
+                        style="max-width:620px; background:#ffffff; border-radius:18px; overflow:hidden;">
+
+                        <!-- Header -->
+                        <tr>
+                            <td align="center"
+                                style="background-color:#10233f; padding:35px 20px;">
+
+                                <img
+                                    src="${logoUrl}"
+                                    alt="VNEX India Logo"
+                                    width="165"
+                                    style="display:block; max-width:165px; height:auto; margin:0 auto 18px; border:0;"
+                                />
+
+                                <h1 style="margin:0; color:#ffffff; font-size:27px; font-weight:700;">
+                                    Welcome to VNEX India!
+                                </h1>
+
+                                <p style="margin:10px 0 0; color:#dce7f5; font-size:14px; line-height:22px;">
+                                    Your journey with us starts here.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        <!-- Orange Accent -->
+                        <tr>
+                            <td style="height:5px; background-color:#f58220; font-size:0;">
+                                &nbsp;
+                            </td>
+                        </tr>
+
+                        <!-- Body -->
+                        <tr>
+                            <td style="padding:38px 32px 20px;">
+
+                                <!-- Success Icon -->
+                                <table cellpadding="0" cellspacing="0" border="0"
+                                    align="center">
+                                    <tr>
+                                        <td align="center"
+                                            style="width:65px; height:65px; background-color:#e8f8ef; border-radius:50%; color:#159653; font-size:35px; font-weight:bold;">
+                                            &#10003;
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <h2 style="text-align:center; color:#172b4d; font-size:24px; margin:22px 0 12px;">
+                                    Congratulations, ${userName}!
+                                </h2>
+
+                                <p style="text-align:center; color:#667085; font-size:15px; line-height:25px; margin:0 0 25px;">
+                                    Your registration with
+                                    <strong style="color:#f58220;">VNEX India</strong>
+                                    has been completed successfully.
+                                    We are delighted to welcome you to our community.
+                                </p>
+
+                                <!-- Associate ID Card -->
+                                <table width="100%" cellpadding="0" cellspacing="0"
+                                    border="0"
+                                    style="background-color:#fff8f1; border:1px solid #ffe0c2; border-radius:12px;">
+
+                                    <tr>
+                                        <td align="center" style="padding:22px 15px;">
+
+                                            <p style="margin:0 0 10px; color:#8a4b17; font-size:13px; font-weight:bold; letter-spacing:1px; text-transform:uppercase;">
+                                                Your Associate ID
+                                            </p>
+
+                                            <h2 style="margin:0; color:#e87518; font-size:29px; letter-spacing:2px;">
+                                                ${associateID}
+                                            </h2>
+                                               <p style="margin:0 0 10px; color:#8a4b17; font-size:13px; font-weight:bold; letter-spacing:1px; text-transform:uppercase;">
+                                                Your Password
+                                            </p>
+
+  <h2 style="margin:0; color:#e87518; font-size:29px; letter-spacing:2px;">
+                                                ${password}
+                                            </h2>
+
+                                            <p style="margin:10px 0 0; color:#8a6b50; font-size:12px;">
+                                                Keep this ID safe for future reference.
+                                            </p>
+
+                                        </td>
+                                    </tr>
+                                </table>
+
+                                <!-- Message -->
+                                <p style="color:#475467; font-size:14px; line-height:25px; margin:28px 0 12px;">
+                                    Dear <strong>${userName}</strong>,
+                                </p>
+
+                                <p style="color:#667085; font-size:14px; line-height:25px; margin:0;">
+                                    Your account is now registered with VNEX India.
+                                    You can use your Associate ID to access your account
+                                    and explore our platform.
+                                </p>
+
+                                <p style="color:#667085; font-size:14px; line-height:25px; margin:18px 0 25px;">
+                                    Thank you for choosing VNEX India.
+                                    We look forward to being a part of your journey!
+                                </p>
+
+                            </td>
+                        </tr>
+
+                        <!-- Footer -->
+                        <tr>
+                            <td align="center"
+                                style="background-color:#f8fafc; padding:25px 20px; border-top:1px solid #edf0f4;">
+
+                                <h3 style="margin:0 0 8px; color:#172b4d; font-size:17px;">
+                                    VNEX India
+                                </h3>
+
+                                <p style="margin:0 0 15px; color:#667085; font-size:12px; line-height:21px;">
+                                    Thank you for becoming a part of our community.
+                                </p>
+
+                                <p style="margin:0; color:#98a2b3; font-size:11px; line-height:19px;">
+                                    This is an automated registration confirmation email.
+                                    Please do not reply to this message.
+                                </p>
+
+                                <p style="margin:15px 0 0; color:#98a2b3; font-size:11px;">
+                                    &copy; ${new Date().getFullYear()} VNEX India. All rights reserved.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </td>
+            </tr>
+        </table>
+
+    </body>
+    </html>
+    `
+);
 
     console.log("Welcome email sent successfully");
 } catch (emailError) {

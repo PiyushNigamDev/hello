@@ -19,6 +19,12 @@ import {
 import { requireAssociate, requireAuth, requireEmployee } from "../middleware/auth.middleware.js";
 import upload from "../middleware/multer.js";
 import excelUpload from "../middleware/excelUpload.js";
+import {
+    createCompanyMaster,
+    updateCompanyMaster,
+    getCompanyMaster,
+    getCompanyMasterByID
+} from "../controller/company.controller.js";
 
 const router = express.Router();
 
@@ -148,6 +154,13 @@ router.get("/admin/my-team", requireEmployee(1), GetAdminTeam);
 
 
 
-// rank master
+// company router
+router.post("/company", createCompanyMaster);
+
+router.put("/company/:id", updateCompanyMaster);
+
+router.get("/company", getCompanyMaster);
+
+router.get("/company/:id", getCompanyMasterByID);
  
 export default router;
