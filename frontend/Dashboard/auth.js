@@ -2,8 +2,8 @@
 // Employee sessions are stored per tab so Admin, Manager, and Staff tabs stay independent.
 
 export const API_BASE = import.meta.env.DEV
-  ? "https://vnex-india.onrender.com/api"
-  : "https://vnex-india.onrender.com/api";
+  ? "http://localhost:5000/api"
+  : "http://localhost:5000/api";
 
 export const LOGIN_PATH = "/admin/login";
 

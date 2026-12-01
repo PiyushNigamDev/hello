@@ -142,7 +142,7 @@ function useRemoteFieldCheck(field, value, enabled) {
 
     const controller = new AbortController();
     const timeout = setTimeout(() => {
-      axios.get("https://vnex-india.onrender.com/api/validate", {
+      axios.get("http://localhost:5000/api/validate", {
         params: { field, value: value.trim() },
         signal: controller.signal,
       }).then(({ data }) => setResult({ ...data, checkedValue: value.trim() }))
@@ -290,7 +290,7 @@ const emailFormatValid =
     setTermsError(false);
     setLoading(true);
     try {
-      const res = await axios.post("https://vnex-india.onrender.com/api/", {
+      const res = await axios.post("http://localhost:5000/api/", {
         name,
         relationType,
         relationName,

@@ -27,7 +27,7 @@ import {
   LuPlane,
 } from "react-icons/lu";
 
-const API = "https://vnex-india.onrender.com/api/associate/users";
+const API = "http://localhost:5000/api/associate/users";
 const associateAuth = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem("associateToken") || ""}` } });
 
 const subCompanies = [

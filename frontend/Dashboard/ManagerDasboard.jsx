@@ -29,7 +29,7 @@ import {
   LuPlane,
 } from "react-icons/lu";
 
-const API = "https://vnex-india.onrender.com/api/manager/users";
+const API = "http://localhost:5000/api/manager/users";
 const managerAuth = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem("managerToken") || ""}` } });
 
 const subCompanies = [

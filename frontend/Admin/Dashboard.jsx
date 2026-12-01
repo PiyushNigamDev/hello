@@ -329,7 +329,7 @@ useEffect(() => {
       setMembersError("");
       try {
         console.log("Login Token:", localStorage.getItem("token"));
-        const { data } = await axios.get("https://vnex-india.onrender.com/api/my-team", {
+        const { data } = await axios.get("http://localhost:5000/api/my-team", {
           headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
         });
         if (!cancelled) {
@@ -360,7 +360,7 @@ useEffect(() => {
       setProfileError("");
       try {
         
-        const { data } = await axios.get("https://vnex-india.onrender.com/api/profile", {
+        const { data } = await axios.get("http://localhost:5000/api/profile", {
           headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
         });
         if (cancelled) return;
@@ -406,7 +406,7 @@ useEffect(() => {
       } else if (!profileForm.photo) {
         formData.append("removePhoto", "true");
       }
-      const { data } = await axios.patch("https://vnex-india.onrender.com/api/profile", formData, {
+      const { data } = await axios.patch("http://localhost:5000/api/profile", formData, {
         headers: { Authorization: `Bearer ${localStorage.getItem("token") || ""}` },
       });
       setUser(data.user);

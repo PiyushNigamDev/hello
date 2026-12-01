@@ -20,7 +20,7 @@ export default function LoginForm({ onClose, onCreateAccount }) {
     setError("");
     try {
       const { data } = await axios.post(
-        "https://vnex-india.onrender.com/api/log", {
+        "http://localhost:5000/api/log", {
         associateId: associateId.trim().toUpperCase(),
         password,
       });
