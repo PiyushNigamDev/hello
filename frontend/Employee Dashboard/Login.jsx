@@ -5,9 +5,7 @@ import Swal from "sweetalert2";
 import vnexLogo from "../src/assets/VNEX_logo1.jpeg";
 import { LuEye, LuEyeOff, LuMail, LuLock, LuShieldCheck } from "react-icons/lu";
 
-const API_BASE = import.meta.env.DEV
-    ? "http://localhost:5000/api"
-    : "http://localhost:5000/api";
+const API_BASE = "https://vnex-backend.onrender.com/api";
 
 const inputClass =
   "w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-100";

@@ -1,9 +1,7 @@
 // Shared login-session helpers used by Login, ProtectedRoute and every dashboard.
 // Employee sessions are stored per tab so Admin, Manager, and Staff tabs stay independent.
 
-export const API_BASE = import.meta.env.DEV
-  ? "http://localhost:5000/api"
-  : "http://localhost:5000/api";
+export const API_BASE = "https://vnex-backend.onrender.com/api";
 
 export const LOGIN_PATH = "/admin/login";
 

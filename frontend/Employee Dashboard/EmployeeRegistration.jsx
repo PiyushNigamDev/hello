@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import Swal from "sweetalert2";
 
-const API = "http://localhost:5000/api/employees";
+const API = "https://vnex-backend.onrender.com/api/employees";
 const groups = [
   { title: "Employment", fields: [["empCode", "Employee code", "text", true], ["empName", "Employee name", "text", true], ["empEmail", "Email", "email", true], ["empMobile", "Mobile number", "tel", true], ["memberType", "Member type", "text"]] },
   { title: "Identity & personal details", fields: [["empPan", "PAN", "text", true], ["empAadhaar", "Aadhaar number", "text", true], ["dob", "Date of birth", "date"], ["photo", "Photo URL", "url"]] },

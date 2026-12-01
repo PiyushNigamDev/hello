@@ -23,7 +23,7 @@ import {
   LuPlus,
 } from "react-icons/lu";
 
-const API_BASE = import.meta.env.DEV ? "http://localhost:5000/api" : "http://localhost:5000/api";
+const API_BASE = "https://vnex-backend.onrender.com/api";
 const API = `${API_BASE}/employees`;
 
 const inputClass =
